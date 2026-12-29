@@ -1,0 +1,10 @@
+.chip {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.chip-success { background: #E8F5EF; color: var(--mud-palette-success); }
+.chip-error { background: #FDEBEC; color: var(--mud-palette-error); }
+.chip-neutral { background: var(--mud-palette-background); color: var(--mud-palette-text-secondary); }

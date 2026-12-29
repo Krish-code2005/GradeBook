@@ -1,9 +1,45 @@
 @page "/students"
+@using GradeBook.Features.Students.Domain
+@inject StudentService StudentService
 
-<AppPage Title="Students">
+<AppPage Title="Students" Subtitle="@Subtitle">
     <Actions>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary"
-                   StartIcon="@Icons.Material.Filled.PersonAddAlt">Add Student</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" DropShadow="false"
+                   StartIcon="@Icons.Material.Filled.PersonAddAlt">Add student</MudButton>
     </Actions>
+    <ChildContent>
+        <MudTable Items="_students" Elevation="0" Outlined="true" Hover="true" Dense="true">
+            <HeaderContent>
+                <MudTh>Photo</MudTh>
+                <MudTh>ID</MudTh>
+                <MudTh>Name</MudTh>
+                <MudTh>Programme</MudTh>
+                <MudTh>Status</MudTh>
+                <MudTh>Actions</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                @* First letter stands in for the photo until uploads are added *@
+                <MudTd><MudAvatar Rounded="true" Size="Size.Small">@context.FullName[0]</MudAvatar></MudTd>
+                <MudTd>@context.StudentNo</MudTd>
+                <MudTd>@context.FullName</MudTd>
+                <MudTd>@context.Programme?.Name</MudTd>
+                <MudTd>
+                    <StatusChip Text="@(context.IsActive ? "Active" : "Inactive")"
+                                Type="@(context.IsActive ? ChipType.Success : ChipType.Neutral)" />
+                </MudTd>
+                <MudTd><MudIconButton Icon="@Icons.Material.Filled.MoreVert" Size="Size.Small" /></MudTd>
+            </RowTemplate>
+        </MudTable>
+    </ChildContent>
 </AppPage>
 
+@code {
+    private List<Student> _students = [];
+
+    private string Subtitle => $"{_students.Count} students";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _students = await StudentService.GetAllAsync();
+    }
+}

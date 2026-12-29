@@ -1,0 +1,13 @@
+<span class="chip @CssClass">@Text</span>
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = string.Empty;
+    [Parameter] public ChipType Type { get; set; } = ChipType.Neutral;
+
+    private string CssClass => Type switch
+    {
+        ChipType.Success => "chip-success",
+        ChipType.Error => "chip-error",
+        _ => "chip-neutral"
+    };
+}
