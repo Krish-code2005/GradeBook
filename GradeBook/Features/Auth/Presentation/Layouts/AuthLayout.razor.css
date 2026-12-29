@@ -1,0 +1,51 @@
+.auth {
+    display: flex;
+    height: 100vh;
+}
+
+.auth-brand {
+    position: relative; /* the bands and text are placed from this box */
+    flex: 1;
+    overflow: hidden;
+    background: var(--mud-palette-primary);
+    color: white;
+}
+
+/* The two red bands cross like the college shield */
+.band-vertical {
+    position: absolute;
+    left: 120px;
+    width: 40px;
+    height: 100%;
+    background: var(--brand-red);
+}
+
+.band-horizontal {
+    position: absolute;
+    top: 240px;
+    width: 100%;
+    height: 40px;
+    background: var(--brand-red);
+}
+
+.brand-text {
+    position: absolute;
+    left: 208px;
+    bottom: 112px;
+}
+
+.auth-side {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--mud-palette-surface);
+}
+
+.auth-form { width: 400px; }
+
+.auth-logo {
+    display: block;
+    height: 76px;
+    margin: 0 auto 32px;
+}

@@ -5,7 +5,8 @@
              xmlns:components="clr-namespace:GradeBook.Components"
              x:Class="GradeBook.MainPage">
 
-    <BlazorWebView x:Name="blazorWebView" HostPage="wwwroot/index.html">
+    <BlazorWebView x:Name="blazorWebView" HostPage="wwwroot/index.html" StartPath="/sign-in">
+        
         <BlazorWebView.RootComponents>
             <RootComponent Selector="#app" ComponentType="{x:Type components:Routes}" />
         </BlazorWebView.RootComponents>

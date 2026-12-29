@@ -131,3 +131,11 @@ h1:focus {
 #app-nav .mud-nav-link.active .mud-nav-link-icon {
     color: var(--mud-palette-primary);
 }
+
+/* Label above an input, shared by all forms */
+.field-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-weight: 600;
+}

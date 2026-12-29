@@ -1,0 +1,27 @@
+@inherits LayoutComponentBase
+
+@* Used by sign in and reset password. No sidebar here, so it needs its own providers. *@
+<MudThemeProvider Theme="AppTheme.Theme" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<div class="auth">
+    <div class="auth-brand">
+        <div class="band-vertical"></div>
+        <div class="band-horizontal"></div>
+
+        <div class="brand-text">
+            <MudText Typo="Typo.body2">Islington College · 2026/27</MudText>
+            <MudText Typo="Typo.h4" Class="my-2">GradeBook</MudText>
+            <MudText Typo="Typo.body1">Student records and grades for teachers</MudText>
+        </div>
+    </div>
+
+    <div class="auth-side">
+        <div class="auth-form">
+            <img class="auth-logo" src="images/logo.png" alt="Islington College" />
+            @Body
+        </div>
+    </div>
+</div>

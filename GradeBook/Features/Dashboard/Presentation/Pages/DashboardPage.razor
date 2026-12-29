@@ -1,3 +1,19 @@
 @page "/"
 
-<h1>Dashboard</h1>
+<AppPage Title="Dashboard" Subtitle="Islington College · Cohort mark overview">
+    <Filters>
+        <MudText Typo="Typo.body2">Academic Year</MudText>
+        <MudSelect T="string" @bind-Value="_year" Variant="Variant.Outlined" Margin="Margin.Dense">
+            <MudSelectItem Value="@("2026/27")">2026/27</MudSelectItem>
+        </MudSelect>
+    </Filters>
+    <Actions>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.EditNote">Record marks</MudButton>
+    </Actions>
+</AppPage>
+
+@code {
+    private string _year = "2026/27";
+    private List<string> _years = ["2025/26", "2026/27"];
+}

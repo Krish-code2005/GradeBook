@@ -1,0 +1,40 @@
+@page "/sign-in"
+@using GradeBook.Features.Auth.Presentation.Layouts
+@layout AuthLayout
+@inject NavigationManager Nav
+
+<MudText Typo="Typo.h4">Sign in</MudText>
+<MudText Typo="Typo.body2" Class="mud-text-secondary">Enter your teacher account credentials to continue.</MudText>
+<MudDivider Class="my-4" />
+
+<label class="field-label">Username</label>
+<MudTextField @bind-Value="_username" Placeholder="Enter your username"
+              Variant="Variant.Outlined" Margin="Margin.Dense" />
+
+<div class="d-flex justify-space-between mt-4">
+    <label class="field-label">Password</label>
+    <MudLink Href="/reset-password" Typo="Typo.body2">Forgot password?</MudLink>
+</div>
+<MudTextField @bind-Value="_password" Placeholder="Enter your password"
+              Variant="Variant.Outlined" Margin="Margin.Dense"
+              InputType="@(_showPassword ? InputType.Text : InputType.Password)"
+              Adornment="Adornment.End"
+              AdornmentIcon="@(_showPassword ? Icons.Material.Outlined.VisibilityOff : Icons.Material.Outlined.Visibility)"
+              OnAdornmentClick="TogglePassword" />
+
+<MudButton Variant="Variant.Filled" Color="Color.Primary" DropShadow="false"
+           FullWidth="true" Class="mt-4" OnClick="SignIn">Sign in</MudButton>
+
+<MudDivider Class="my-4" />
+<MudText Typo="Typo.body2" Class="mud-text-secondary">All student records and marks are stored locally on this workstation.</MudText>
+
+@code {
+    private string _username = string.Empty;
+    private string _password = string.Empty;
+    private bool _showPassword;
+
+    private void TogglePassword() => _showPassword = !_showPassword;
+
+    // TODO: check the username and password with AuthService. For now it always lets me in.
+    private void SignIn() => Nav.NavigateTo("/");
+}
