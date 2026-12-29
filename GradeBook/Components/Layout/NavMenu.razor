@@ -1,47 +1,11 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">GradeBook</a>
-    </div>
-</div>
+﻿<MudText Typo="Typo.h6" Class="pa-4">GradeBook</MudText>
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler"/>
-
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Dashboard
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="students">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Students
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="modules">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Modules
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="marks">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Marks
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="performance">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Performance
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="reports">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Reports
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="settings">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Settings
-            </NavLink>
-        </div>
-    </nav>
-</div>
+<MudNavMenu id="app-nav" Class="px-2">
+    <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Dashboard">Dashboard</MudNavLink>
+    <MudNavLink Href="/students" Icon="@Icons.Material.Filled.People">Students</MudNavLink>
+    <MudNavLink Href="/modules" Icon="@Icons.Material.Filled.MenuBook">Modules</MudNavLink>
+    <MudNavLink Href="/marks" Icon="@Icons.Material.Filled.EditNote">Marks</MudNavLink>
+    <MudNavLink Href="/performance" Icon="@Icons.Material.Filled.Insights">Performance</MudNavLink>
+    <MudNavLink Href="/reports" Icon="@Icons.Material.Filled.Description">Reports</MudNavLink>
+    <MudNavLink Href="/settings" Icon="@Icons.Material.Filled.Settings">Settings</MudNavLink>
+</MudNavMenu>
