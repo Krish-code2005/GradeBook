@@ -7,17 +7,22 @@
                    StartIcon="@Icons.Material.Filled.PersonAddAlt">Add student</MudButton>
     </Actions>
     <ChildContent>
-        <StudentFilterBar Filter="_filter" Programmes="_programmes" OnChanged="LoadAsync" />
+        <StudentFilterBar Filter="_filter" Programmes="_programmes" OnChanged="FilterChangedAsync" />
         <StudentTable Students="_students" />
+        <AppPager Page="_page" PageSize="PageSize" TotalCount="_totalCount" PageChanged="ChangePageAsync" />
     </ChildContent>
 </AppPage>
 
 @code {
+    private const int PageSize = 10;
+
     private readonly StudentFilter _filter = new();
     private List<Student> _students = [];
     private List<Programme> _programmes = [];
+    private int _page = 1;
+    private int _totalCount;
 
-    private string Subtitle => $"{_students.Count} students";
+    private string Subtitle => $"{_totalCount} students";
 
     protected override async Task OnInitializedAsync()
     {
@@ -25,6 +30,24 @@
         await LoadAsync();
     }
 
-    // Runs when the page opens and each time a filter changes
-    private async Task LoadAsync() => _students = await StudentService.SearchAsync(_filter);
+    // Loads the current page using the current filter
+    private async Task LoadAsync()
+    {
+        var result = await StudentService.SearchAsync(_filter, _page, PageSize);
+        _students = result.Items;
+        _totalCount = result.TotalCount;
+    }
+
+    // A new search may have fewer pages, so start again from page 1
+    private Task FilterChangedAsync()
+    {
+        _page = 1;
+        return LoadAsync();
+    }
+
+    private Task ChangePageAsync(int page)
+    {
+        _page = page;
+        return LoadAsync();
+    }
 }

@@ -1,5 +1,5 @@
 using GradeBook.Features.Students.Domain;
-
+using GradeBook.Shared;
 namespace GradeBook.Features.Students.Data;
 
 /// <summary>Sample students until SQLite is added. Changes are lost on restart.</summary>
@@ -36,7 +36,7 @@ public class InMemoryStudentRepository : IStudentRepository
 
     public Task<List<Programme>> GetProgrammesAsync() => Task.FromResult(_programmes.ToList());
 
-    public Task<List<Student>> SearchAsync(StudentFilter filter)
+    public Task<PagedResult<Student>> SearchAsync(StudentFilter filter, int page, int pageSize)
     {
         var text = filter.Search.Trim();
 
@@ -51,6 +51,10 @@ public class InMemoryStudentRepository : IStudentRepository
         if (filter.Status != StudentStatus.All)
             result = result.Where(s => s.IsActive == (filter.Status == StudentStatus.Active));
 
-        return Task.FromResult(result.ToList());
+        // Count before cutting, so the pager knows the full total
+        var matches = result.ToList();
+        var items = matches.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+
+        return Task.FromResult(new PagedResult<Student>(items, matches.Count));
     }
 }
