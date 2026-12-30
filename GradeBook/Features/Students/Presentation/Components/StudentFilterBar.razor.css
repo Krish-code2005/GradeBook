@@ -1,0 +1,14 @@
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+    background: var(--mud-palette-surface);
+    border: 1px solid var(--mud-palette-divider);
+    border-radius: var(--mud-default-borderradius);
+}
+
+/* Pushes the dropdowns to the right */
+.filter-search { width: 384px; margin-right: auto; }
+.filter-select { width: 180px; }

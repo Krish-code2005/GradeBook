@@ -1,0 +1,29 @@
+<MudTable Items="Students" Elevation="0" Outlined="true" Hover="true" Dense="false">
+    <HeaderContent>
+        <MudTh>Photo</MudTh>
+        <MudTh>ID</MudTh>
+        <MudTh>Name</MudTh>
+        <MudTh>Programme</MudTh>
+        <MudTh>Status</MudTh>
+        <MudTh>Actions</MudTh>
+    </HeaderContent>
+    <RowTemplate Context="student">
+        @* First letter stands in for the photo until uploads are added *@
+        <MudTd><MudAvatar Rounded="true" Size="Size.Small">@student.FullName[0]</MudAvatar></MudTd>
+        <MudTd>@student.StudentNo</MudTd>
+        <MudTd>@student.FullName</MudTd>
+        <MudTd>@student.Programme?.Name</MudTd>
+        <MudTd>
+            <StatusChip Text="@(student.IsActive ? "Active" : "Inactive")"
+                        Type="@(student.IsActive ? ChipType.Success : ChipType.Neutral)" />
+        </MudTd>
+        <MudTd><MudIconButton Icon="@Icons.Material.Filled.MoreVert" Size="Size.Small" /></MudTd>
+    </RowTemplate>
+    <NoRecordsContent>
+        <MudText>No students found.</MudText>
+    </NoRecordsContent>
+</MudTable>
+
+@code {
+    [Parameter, EditorRequired] public List<Student> Students { get; set; } = [];
+}

@@ -1,0 +1,33 @@
+<div class="filter-bar">
+    <div class="filter-search">
+        <MudTextField @bind-Value="Filter.Search" @bind-Value:after="NotifyAsync" Immediate="true"
+                      Placeholder="Search by name or ID..." Variant="Variant.Outlined" Margin="Margin.Dense"
+                      Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" />
+    </div>
+    <div class="filter-select">
+        <MudSelect T="int" @bind-Value="Filter.ProgrammeId" @bind-Value:after="NotifyAsync"
+                   Variant="Variant.Outlined" Margin="Margin.Dense">
+            <MudSelectItem T="int" Value="0">All programmes</MudSelectItem>
+            @foreach (var programme in Programmes)
+            {
+                <MudSelectItem T="int" Value="programme.Id">@programme.Name</MudSelectItem>
+            }
+        </MudSelect>
+    </div>
+    <div class="filter-select">
+        <MudSelect T="StudentStatus" @bind-Value="Filter.Status" @bind-Value:after="NotifyAsync"
+                   Variant="Variant.Outlined" Margin="Margin.Dense">
+            <MudSelectItem T="StudentStatus" Value="StudentStatus.All">All statuses</MudSelectItem>
+            <MudSelectItem T="StudentStatus" Value="StudentStatus.Active">Active</MudSelectItem>
+            <MudSelectItem T="StudentStatus" Value="StudentStatus.Inactive">Inactive</MudSelectItem>
+        </MudSelect>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public StudentFilter Filter { get; set; } = new();
+    [Parameter] public List<Programme> Programmes { get; set; } = [];
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private Task NotifyAsync() => OnChanged.InvokeAsync();
+}
